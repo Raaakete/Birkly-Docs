@@ -30,8 +30,7 @@ Public list of **accepted limitations** while self-host engineering prep is in p
 |------|--------|
 | **Locales** | da, hi, and zh are not selectable. en, de, fr, es, and ja are |
 | **Commerce** | FX conversion between currencies — set prices per currency explicitly |
-| **Feedback** | Self-host stores JSON under `data/feedback/` unless optional Ops relay is configured |
-| **Journeys** | Full P28 beta journey catalog not required for engineering closure |
+| **Feedback** | On self-hosted sites, feedback is stored as JSON under `data/feedback/` unless you connect an Ops feedback relay in Settings |
 
 ## Related
 

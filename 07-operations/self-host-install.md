@@ -10,7 +10,7 @@ Install Birkly on **your own server or local PHP** using the **official CMS rele
 
 - **PHP** **8.1+** to run Birkly; **PHP 8.3** with the **latest security patch** is recommended for any install on the internet (see [PHP runtime security](php-runtime-security.md))
 - A **web server** (Apache/Nginx) or the included `./start-server.sh` for local trials
-- Writable folders: `content/`, `data/`, `media/`, `settings/`, `logs/`
+- Writable folders: `content/`, `media/`, `settings/`, `logs/` (`data/` is created automatically on first run)
 
 ### Steps
 
@@ -21,7 +21,7 @@ Install Birkly on **your own server or local PHP** using the **official CMS rele
 5. Pick **admin UI language** during onboarding (separate from site language — see [Admin language vs site language](../01-admin/admin-language-vs-site-language.md)).
 6. In **Settings → Hosting**, set **CMS URL** (and public site URL if you use `project/`).
 7. Configure **Connections** (SMTP) and send a test email before User signup flows.
-8. Install official plugins from **Plugins → Hub** (User, Commerce, Automation, Events, Studio as needed).
+8. Install official plugins from **Plugins → Hub** (for example User Management, Commerce, Automation, or Events as needed).
 
 ### Plugins
 
@@ -40,4 +40,4 @@ The zip ships an empty `plugins/` folder. Do not copy unofficial plugin trees in
 - [PHP runtime security](php-runtime-security.md)
 - [Deployment](deployment.md)
 - [Troubleshooting](troubleshooting.md)
-- [Known issues (Wave 1 engineering)](../00-overview/known-issues-wave1.md)
+- [Known issues](../00-overview/known-issues.md)

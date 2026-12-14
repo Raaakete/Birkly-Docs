@@ -1,6 +1,6 @@
 # Closed alpha guide (product testing)
 
-Reference for **future** closed-alpha self-host trials — not an open invite program. When your team runs a cohort, use this alongside [Self-host install](../07-operations/self-host-install.md) and [Known issues (Wave 1)](known-issues-wave1.md).
+Reference for **future** closed-alpha self-host trials — not an open invite program. When your team runs a cohort, use this alongside [Self-host install](../07-operations/self-host-install.md) and [Known issues](known-issues.md).
 
 ## Summary
 
@@ -75,4 +75,4 @@ We use this data only to improve the alpha (see [Alpha legal](alpha-legal.md) an
 - [Getting started](getting-started.md)
 - [Help and onboarding](../01-admin/help-and-onboarding.md)
 - [Troubleshooting](../07-operations/troubleshooting.md)
-- [Known issues (Wave 1)](known-issues-wave1.md)
+- [Known issues](known-issues.md)

@@ -29,7 +29,10 @@ const SECTION_PREFIXES = [
 ];
 
 /** Legacy stubs superseded by plugins/commerce.md — indexed in manifest.json (P72 follow-up). */
-const ORPHAN_ALLOWLIST = new Set([]);
+const ORPHAN_ALLOWLIST = new Set([
+  '00-overview/known-issues-wave1.md',
+  '04-studio/getting-started.md',
+]);
 
 /** @type {Set<string>} */
 const manifestPaths = new Set();

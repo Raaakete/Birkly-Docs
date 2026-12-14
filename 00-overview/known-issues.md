@@ -14,7 +14,9 @@ Public list of **accepted limitations** while self-host engineering prep is in p
 2. Enable the plugin. **Events** appears in the sidebar.
 3. Open its **Documentation** tab for the class and RSVP walkthrough. Send other blockers through in-admin **Feedback** or hello@birkly.io.
 
-## P1 — documented limitations
+## Advanced Users
+
+### P1 — documented limitations
 
 | Area | Issue | Workaround |
 |------|--------|------------|
@@ -24,7 +26,7 @@ Public list of **accepted limitations** while self-host engineering prep is in p
 | **Email** | User activation and some notifications need **Connections → SMTP** | Run test email before signup tests |
 | **i18n** | Selectable admin languages are English, German, French, Spanish, and Japanese. Danish, Hindi, and Chinese ship in the repo and stay out of the picker | Use a selectable language for demos |
 
-## P2 — deferrals
+### P2 — deferrals
 
 | Area | Issue |
 |------|--------|

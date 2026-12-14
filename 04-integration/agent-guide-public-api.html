@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>agent guide public api — Birkly Docs</title>
+  <title>Agent Guide public API — Birkly Docs</title>
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -24,7 +24,7 @@
         <a href="../00-overview/getting-started.html" class="nav-link">Getting started</a>
         <a href="../00-overview/closed-alpha-guide.html" class="nav-link">Closed alpha guide</a>
         <a href="../00-overview/alpha-legal.html" class="nav-link">Alpha legal and feedback</a>
-        <a href="../00-overview/known-issues-wave1.html" class="nav-link">Known issues (Wave 1)</a>
+        <a href="../00-overview/known-issues.html" class="nav-link">Known issues</a>
         </div>
         <div class="nav-section"><div class="nav-section-title">Admin</div>
         <a href="../01-admin/dashboard.html" class="nav-link">Dashboard</a>
@@ -124,7 +124,6 @@
         <a href="connections-api-reference.html" class="nav-link">Connections API reference</a>
         </div>
         <div class="nav-section"><div class="nav-section-title">Studio</div>
-        <a href="../04-studio/getting-started.html" class="nav-link">Studio getting started</a>
         <a href="../04-studio/production-builder.html" class="nav-link">Production builder</a>
         </div>
         <div class="nav-section"><div class="nav-section-title">Automation</div>
@@ -231,7 +230,7 @@
 <pre><code>https://YOUR-PUBLIC-SITE/</code></pre>
 <h2>Discovery channels</h2>
 <table><thead><tr><th>Channel</th><th>URL</th><th>Format</th></tr></thead>
-<tbody><tr><td>Well-known file (default)</td><td><code>GET /.well-known/agent-guide.json</code></td><td>Raw JSON export</td></tr><tr><td>Well-known file (legacy)</td><td><code>GET /.well-known/brand-context.json</code></td><td>Same snapshot (legacy path)</td></tr><tr><td>llms.txt map</td><td><code>GET /llms.txt</code></td><td>Markdown link map (Agentic Browsing / llmstxt.org)</td></tr><tr><td>Public API</td><td><code>GET /api/public/ai_presence.php</code></td><td>JSON envelope <code>{ status, data }</code></td></tr><tr><td>HTML discovery</td><td><code>&lt;link rel=&quot;alternate&quot; … href=&quot;…/agent-guide.json&quot;&gt;</code> on <code>project/</code> pages</td><td>Injected when guide is published</td></tr></tbody></table>
+<tbody><tr><td>Well-known file (default)</td><td><code>GET /.well-known/agent-guide.json</code></td><td>Raw JSON export</td></tr><tr><td>Well-known file (legacy)</td><td><code>GET /.well-known/brand-context.json</code></td><td>Same snapshot (legacy path)</td></tr><tr><td>llms.txt map</td><td><code>GET /llms.txt</code></td><td>Markdown (short <strong>map</strong> or <strong>full</strong> guide text — see publication settings)</td></tr><tr><td>llms-full snapshot (optional)</td><td><code>GET /llms-full.txt</code></td><td>Publish-time Markdown with inlined text from allowlisted source URLs (size-capped)</td></tr><tr><td><code>/for-agents</code> HTML</td><td><code>GET /for-agents</code></td><td>Human/AI landing page (<strong>summary</strong> or <strong>full</strong> detail level)</td></tr><tr><td><code>/for-agents.md</code></td><td><code>GET /for-agents.md</code></td><td>Markdown alias of the HTML export</td></tr><tr><td>Public API</td><td><code>GET /api/public/ai_presence.php</code></td><td>JSON envelope <code>{ status, data }</code></td></tr><tr><td>HTML discovery</td><td><code>&lt;link rel=&quot;alternate&quot; … href=&quot;…/agent-guide.json&quot;&gt;</code> on <code>project/</code> pages</td><td>Injected when guide is published</td></tr></tbody></table>
 <p>Both well-known paths and the API serve the same canonical export for <code>action=brand</code> (full view) unless a <code>view</code> filter is applied on the API.</p>
 <h2>Endpoints</h2>
 <table><thead><tr><th>Action</th><th>URL</th><th>Returns</th></tr></thead>

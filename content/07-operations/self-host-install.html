@@ -3,7 +3,7 @@
 <ul>
 <li><strong>PHP</strong> <strong>8.1+</strong> to run Birkly; <strong>PHP 8.3</strong> with the <strong>latest security patch</strong> is recommended for any install on the internet (see <a href="php-runtime-security.html">PHP runtime security</a>)</li>
 <li>A <strong>web server</strong> (Apache/Nginx) or the included <code>./start-server.sh</code> for local trials</li>
-<li>Writable folders: <code>content/</code>, <code>data/</code>, <code>media/</code>, <code>settings/</code>, <code>logs/</code></li>
+<li>Writable folders: <code>content/</code>, <code>media/</code>, <code>users/</code>, <code>settings/</code>, <code>logs/</code> (<code>data/</code> is created automatically on first run)</li>
 </ul>
 <h3>Steps</h3>
 <ol>
@@ -12,9 +12,16 @@
 <li>Open <strong><code>0_START-HERE.html</code></strong> in a browser. Confirm the folder check passes.</li>
 <li>Choose <strong>local</strong> or <strong>server</strong> path, then <strong>Start setup</strong> → admin onboarding.</li>
 <li>Pick <strong>admin UI language</strong> during onboarding (separate from site language — see <a href="../01-admin/admin-language-vs-site-language.html">Admin language vs site language</a>).</li>
-<li>In <strong>Settings → Hosting</strong>, set <strong>CMS URL</strong> (and public site URL if you use <code>project/</code>).</li>
+<li>In <strong>Settings → Site delivery → Hosting URLs</strong>, set <strong>CMS URL</strong> (and public site URL if you use <code>project/</code>).</li>
 <li>Configure <strong>Connections</strong> (SMTP) and send a test email before User signup flows.</li>
-<li>Install official plugins from <strong>Plugins → Hub</strong> (User, Commerce, Automation, Events, Studio as needed).</li>
+<li>Install official plugins from <strong>Plugins → Hub</strong> (for example User Management, Commerce, Automation, or Events as needed).</li>
+</ol>
+<h3 id="locked-out-of-the-admin">Locked out of the admin</h3>
+<p>If you cannot sign in to the admin:</p>
+<ol>
+<li>If an email connection is set up, use <strong>Forgot password?</strong> on the admin login page. It sends a short-lived reset link to CMS accounts only.</li>
+<li>If email is not set up (or the reset link does not help), run the CLI reset from the Birkly root (see <a href="security.html">Security</a>): <code>BIRKLY_RESET_PASSWORD='your-new-password' php scripts/reset-admin-password.php --email=you@example.com</code>. Without the env variable in a terminal, the script prompts for the new password.</li>
+<li>If <strong>no</strong> admin account exists yet, create one with <code>BIRKLY_ADMIN_PASSWORD='your-new-password' php scripts/create-default-user.php</code>. That script creates a default admin only when no admin exists; it does not overwrite an existing user.</li>
 </ol>
 <h3>Plugins</h3>
 <p>The zip ships an empty <code>plugins/</code> folder. Do not copy unofficial plugin trees into the CMS repo — use Hub install/upgrade. See <a href="../06-plugin-economy/official-plugins.html">Official plugins</a>.</p></div></details>
@@ -29,5 +36,5 @@
 <li><a href="php-runtime-security.html">PHP runtime security</a></li>
 <li><a href="deployment.html">Deployment</a></li>
 <li><a href="troubleshooting.html">Troubleshooting</a></li>
-<li><a href="../00-overview/known-issues-wave1.html">Known issues (Wave 1 engineering)</a></li>
+<li><a href="../00-overview/known-issues.html">Known issues</a></li>
 </ul></div>

@@ -38,9 +38,9 @@
                 "alpha"
             ]
         },
-        "00-overview/known-issues-wave1.md": {
-            "id": "known-issues-wave1",
-            "title": "Known issues \u2014 Wave 1",
+        "00-overview/known-issues.md": {
+            "id": "known-issues",
+            "title": "Known issues",
             "keywords": [
                 "known issues",
                 "limitations",
@@ -1288,15 +1288,6 @@
                 "troubleshoot",
                 "error",
                 "fix"
-            ]
-        },
-        "04-studio/getting-started.md": {
-            "id": "studio-getting-started",
-            "title": "Studio",
-            "keywords": [
-                "studio",
-                "visual builder",
-                "publish"
             ]
         },
         "06-extensibility/events-plugin.md": {

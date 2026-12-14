@@ -53,7 +53,16 @@ function mdToHtml(md) {
     if (!s) return '';
     if (/^#{1,4}\s/.test(s)) {
       const m = s.match(/^(#{1,4})\s+(.+)$/);
-      if (m) return '<h' + m[1].length + '>' + inline(m[2]) + '</h' + m[1].length + '>';
+      if (m) {
+        let heading = m[2].trim();
+        let idAttr = '';
+        const idMatch = heading.match(/\s*\{#([A-Za-z0-9_-]+)\}\s*$/);
+        if (idMatch) {
+          heading = heading.slice(0, -idMatch[0].length).trim();
+          idAttr = ' id="' + escape(idMatch[1]) + '"';
+        }
+        return '<h' + m[1].length + idAttr + '>' + inline(heading) + '</h' + m[1].length + '>';
+      }
     }
     if (s.startsWith('> ')) return '<blockquote><p>' + inline(s.slice(2)) + '</p></blockquote>';
     if (/^[-*]\s/.test(s)) return '<li>' + inline(s.slice(2).trim()) + '</li>';
@@ -231,13 +240,31 @@ const contentIndexDir = path.dirname(contentIndexPath);
 if (!fs.existsSync(contentIndexDir)) fs.mkdirSync(contentIndexDir, { recursive: true });
 fs.writeFileSync(contentIndexPath, homeBody, 'utf8');
 
+const titleByPath = {};
+manifest.sections.forEach((section) => {
+  (section.items || []).forEach((item) => {
+    if (item.path && item.label) {
+      titleByPath[item.path] = item.label;
+    }
+  });
+});
+
+function titleFromMarkdown(md, fallback) {
+  const match = md.match(/^#\s+(.+)$/m);
+  if (match) {
+    return match[1].trim();
+  }
+  return fallback;
+}
+
 allPaths.forEach((p) => {
   if (!p.endsWith('.md')) return;
   const full = path.join(root, p);
   if (!fs.existsSync(full)) return;
   const md = fs.readFileSync(full, 'utf8');
   const htmlPath = p.replace(/\.md$/, '.html');
-  const title = path.basename(p, '.md').replace(/-/g, ' ');
+  const basenameTitle = path.basename(p, '.md').replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+  const title = titleByPath[p] || titleFromMarkdown(md, basenameTitle);
   const body = mdToHtmlWithToggles(md, htmlPath);
   fs.writeFileSync(path.join(root, htmlPath), template(title, buildNav(manifest, htmlPath), body, htmlPath), 'utf8');
   

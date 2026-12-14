@@ -23,16 +23,13 @@ Install Birkly on **your own server or local PHP** using the **official CMS rele
 7. Configure **Connections** (SMTP) and send a test email before User signup flows.
 8. Install official plugins from **Plugins → Hub** (for example User Management, Commerce, Automation, or Events as needed).
 
-### Locked out of the admin
+### Locked out of the admin {#locked-out-of-the-admin}
 
-If you cannot log in and no one can reset your password in the UI:
+If you cannot sign in to the admin:
 
-1. On the server (SSH or host terminal), run from the Birkly root:
-   ```bash
-   BIRKLY_ADMIN_PASSWORD='your-new-password' php scripts/create-default-user.php
-   ```
-   The script creates a default admin only when **no** admin account exists; it does not overwrite an existing user.
-2. If admins exist but you forgot the password, use the CLI reset documented in [Security](security.md) (`scripts/reset-admin-password.php`). A **Forgot password** email flow in the admin may ship in a later release — until then, use the script.
+1. If an email connection is set up, use **Forgot password?** on the admin login page. It sends a short-lived reset link to CMS accounts only.
+2. If email is not set up (or the reset link does not help), run the CLI reset from the Birkly root (see [Security](security.md)): `BIRKLY_ADMIN_PASSWORD='your-new-password' php scripts/reset-admin-password.php`
+3. If **no** admin account exists yet, create one with `BIRKLY_ADMIN_PASSWORD='your-new-password' php scripts/create-default-user.php`. That script creates a default admin only when no admin exists; it does not overwrite an existing user.
 
 ### Plugins
 

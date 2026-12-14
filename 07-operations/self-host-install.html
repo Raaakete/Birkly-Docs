@@ -24,7 +24,7 @@
         <a href="../00-overview/getting-started.html" class="nav-link">Getting started</a>
         <a href="../00-overview/closed-alpha-guide.html" class="nav-link">Closed alpha guide</a>
         <a href="../00-overview/alpha-legal.html" class="nav-link">Alpha legal and feedback</a>
-        <a href="../00-overview/known-issues-wave1.html" class="nav-link">Known issues (Wave 1)</a>
+        <a href="../00-overview/known-issues.html" class="nav-link">Known issues</a>
         </div>
         <div class="nav-section"><div class="nav-section-title">Admin</div>
         <a href="../01-admin/dashboard.html" class="nav-link">Dashboard</a>
@@ -124,7 +124,6 @@
         <a href="../04-integration/connections-api-reference.html" class="nav-link">Connections API reference</a>
         </div>
         <div class="nav-section"><div class="nav-section-title">Studio</div>
-        <a href="../04-studio/getting-started.html" class="nav-link">Studio getting started</a>
         <a href="../04-studio/production-builder.html" class="nav-link">Production builder</a>
         </div>
         <div class="nav-section"><div class="nav-section-title">Automation</div>
@@ -223,7 +222,7 @@
 <ul>
 <li><strong>PHP</strong> <strong>8.1+</strong> to run Birkly; <strong>PHP 8.3</strong> with the <strong>latest security patch</strong> is recommended for any install on the internet (see <a href="php-runtime-security.html">PHP runtime security</a>)</li>
 <li>A <strong>web server</strong> (Apache/Nginx) or the included <code>./start-server.sh</code> for local trials</li>
-<li>Writable folders: <code>content/</code>, <code>media/</code>, <code>settings/</code>, <code>logs/</code> (<code>data/</code> is created automatically on first run)</li>
+<li>Writable folders: <code>content/</code>, <code>media/</code>, <code>users/</code>, <code>settings/</code>, <code>logs/</code> (<code>data/</code> is created automatically on first run)</li>
 </ul>
 <h3>Steps</h3>
 <ol>
@@ -232,9 +231,18 @@
 <li>Open <strong><code>0_START-HERE.html</code></strong> in a browser. Confirm the folder check passes.</li>
 <li>Choose <strong>local</strong> or <strong>server</strong> path, then <strong>Start setup</strong> → admin onboarding.</li>
 <li>Pick <strong>admin UI language</strong> during onboarding (separate from site language — see <a href="../01-admin/admin-language-vs-site-language.html">Admin language vs site language</a>).</li>
-<li>In <strong>Settings → Hosting</strong>, set <strong>CMS URL</strong> (and public site URL if you use <code>project/</code>).</li>
+<li>In <strong>Settings → Site delivery → Hosting URLs</strong>, set <strong>CMS URL</strong> (and public site URL if you use <code>project/</code>).</li>
 <li>Configure <strong>Connections</strong> (SMTP) and send a test email before User signup flows.</li>
 <li>Install official plugins from <strong>Plugins → Hub</strong> (for example User Management, Commerce, Automation, or Events as needed).</li>
+</ol>
+<h3>Locked out of the admin</h3>
+<p>If you cannot log in and no one can reset your password in the UI:</p>
+<ol>
+<li>On the server (SSH or host terminal), run from the Birkly root:</li>
+</ol>
+<p>   ``<code>bash    BIRKLY_ADMIN_PASSWORD='your-new-password' php scripts/create-default-user.php    </code>``    The script creates a default admin only when <strong>no</strong> admin account exists; it does not overwrite an existing user.</p>
+<ol>
+<li>If admins exist but you forgot the password, use the CLI reset documented in <a href="security.html">Security</a> (<code>scripts/reset-admin-password.php</code>). A <strong>Forgot password</strong> email flow in the admin may ship in a later release — until then, use the script.</li>
 </ol>
 <h3>Plugins</h3>
 <p>The zip ships an empty <code>plugins/</code> folder. Do not copy unofficial plugin trees into the CMS repo — use Hub install/upgrade. See <a href="../06-plugin-economy/official-plugins.html">Official plugins</a>.</p></div></details>

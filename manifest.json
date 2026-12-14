@@ -10,7 +10,7 @@
         { "path": "00-overview/getting-started.md", "label": "Getting started" },
         { "path": "00-overview/closed-alpha-guide.md", "label": "Closed alpha guide" },
         { "path": "00-overview/alpha-legal.md", "label": "Alpha legal and feedback" },
-        { "path": "00-overview/known-issues-wave1.md", "label": "Known issues (Wave 1)" }
+        { "path": "00-overview/known-issues.md", "label": "Known issues" }
       ]
     },
     {
@@ -130,7 +130,6 @@
       "id": "studio",
       "label": "Studio",
       "items": [
-        { "path": "04-studio/getting-started.md", "label": "Studio getting started" },
         { "path": "04-studio/production-builder.md", "label": "Production builder" }
       ]
     },

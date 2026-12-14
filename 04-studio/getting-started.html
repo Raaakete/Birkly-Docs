@@ -24,7 +24,7 @@
         <a href="../00-overview/getting-started.html" class="nav-link">Getting started</a>
         <a href="../00-overview/closed-alpha-guide.html" class="nav-link">Closed alpha guide</a>
         <a href="../00-overview/alpha-legal.html" class="nav-link">Alpha legal and feedback</a>
-        <a href="../00-overview/known-issues-wave1.html" class="nav-link">Known issues (Wave 1)</a>
+        <a href="../00-overview/known-issues.html" class="nav-link">Known issues</a>
         </div>
         <div class="nav-section"><div class="nav-section-title">Admin</div>
         <a href="../01-admin/dashboard.html" class="nav-link">Dashboard</a>
@@ -124,7 +124,6 @@
         <a href="../04-integration/connections-api-reference.html" class="nav-link">Connections API reference</a>
         </div>
         <div class="nav-section"><div class="nav-section-title">Studio</div>
-        <a href="getting-started.html" class="nav-link active">Studio getting started</a>
         <a href="production-builder.html" class="nav-link">Production builder</a>
         </div>
         <div class="nav-section"><div class="nav-section-title">Automation</div>
@@ -218,17 +217,19 @@
     <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Open menu">≡</button>
     <main class="main">
       <div class="content doc-body">
-        <div class="doc-content"><div class="doc-summary"><p><strong>Studio</strong> builds a site in the admin and publishes it at <code>/site/{slug}/</code>. The walkthrough lives on the Studio <strong>Docs</strong> tab inside the install. That tab updates when you update the plugin.</p></div>
-<details class="doc-toggle doc-toggle-beginner"><summary>Beginner</summary><div class="doc-toggle-inner"><p><strong>Example: open the manual in this install</strong></p>
+        <div class="doc-content"><div class="doc-summary"><p><strong>Studio</strong> (visual site builder at <code>/site/{slug}/</code>) is <strong>coming later</strong> — it is not available in current self-host releases. Build and edit your public site with <code>project/</code> files, templates, and the client library until Studio ships in the plugin Hub.</p></div>
+<details class="doc-toggle doc-toggle-beginner"><summary>Beginner</summary><div class="doc-toggle-inner"><p>Studio is <strong>not</strong> in the admin sidebar yet, and you cannot enable it under <strong>Settings → Plugins</strong>.</p>
+<p>For a site today:</p>
 <ol>
-<li>Enable <strong>Studio</strong> under <strong>Settings → Plugins</strong>.</li>
-<li>Open <strong>Studio</strong> in the sidebar.</li>
-<li>Click <strong>Docs</strong>. Follow <strong>Getting started</strong>, then <strong>Files and preview</strong> and <strong>Publish and export</strong>. This page does not repeat those steps.</li>
-</ol></div></details>
-<details class="doc-toggle doc-toggle-advanced"><summary>Advanced users</summary><div class="doc-toggle-inner"><p>Published pages are served by the Studio plugin. If <code>/site/</code> does not resolve on your host, the Docs tab explains the rewrite and <code>/api/studio_view.php</code>. Deactivating Studio stops <code>/site/*</code>. Project files stay on disk.</p></div></details>
+<li>Put HTML, CSS, and assets in <strong><code>project/</code></strong> (or host static files elsewhere and point <strong>Settings → Site delivery → Hosting URLs</strong> at them).</li>
+<li>Use <strong>Content</strong> and templates to wire CMS data — see <a href="../04-integration/website-integration.html">Website integration</a>.</li>
+</ol>
+<p>When Studio releases, this doc will return to the sidebar with setup steps.</p></div></details>
+<details class="doc-toggle doc-toggle-advanced"><summary>Advanced users</summary><div class="doc-toggle-inner"><p>Published Studio pages will be served by the Studio plugin (<code>/api/studio_view.php</code>, rewrite rules). Until then, <a href="./production-builder.html">Production builder</a> and project-file workflows apply. Deactivating Studio (when available) stops <code>/site/*</code>; project files remain on disk.</p></div></details>
 <div class="doc-related"><ul>
 <li><a href="../06-extensibility/plugins.html">Plugins</a></li>
 <li><a href="../04-integration/website-integration.html">Website integration</a></li>
+<li><a href="./production-builder.html">Production builder</a></li>
 </ul></div></div>
       </div>
     </main>

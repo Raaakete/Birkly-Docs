@@ -37,7 +37,7 @@
 <ul>
 <li>PHP runs as <code>www-data</code>. The official image entrypoint assigns <code>content/project/</code> to that user so git can write <code>.git/</code> without manual <code>chown</code>.</li>
 <li>Birkly passes <code>-c safe.directory=&lt;absolute project path&gt;</code> on every git invocation, so the repo works even when ownership differs from the PHP user (git does not read system <code>safe.directory</code> because Birkly sets <code>GIT_CONFIG_NOSYSTEM=1</code>).</li>
-<li>Push/pull errors return <code>{"status":"error","message":"…"}</code> with HTTP 200; the Git panel shows the message inline and logs a <strong>project_git_*_failed</strong> row in Project → Activity.</li>
+<li>Push/pull errors return <code>{&quot;status&quot;:&quot;error&quot;,&quot;message&quot;:&quot;…&quot;}</code> with HTTP 200; the Git panel shows the message inline and logs a <strong>project_git_*_failed</strong> row in Project → Activity.</li>
 <li>Credentials stay encrypted in <code>settings/project_git.json</code> (outside <code>project/</code>). <code>project/.git/</code> remains blocked at the HTTP layer.</li>
 </ul>
 <h3>Files in the repository</h3>

@@ -32,8 +32,8 @@
 <li><strong>Sessions</strong> are the primary anchor in the Overview report (browser <code>sessionStorage</code> id).</li>
 <li><strong>Visitors</strong> are counted from a consent-gated first-party <strong>visitor token</strong> when the visitor accepts analytics; otherwise one visitor per <strong>session per calendar day</strong> — not from raw IP alone.</li>
 <li><strong>Confirmed bots</strong> are excluded from default totals; <strong>suspected</strong> hits stay in sessions/visitors and appear in the traffic-quality breakdown.</li>
-<li>The Overview <strong>trust strip</strong> shows confidence (low / medium / high), payload coverage, and metric definitions.</li>
-<li><strong>Pages / visitor</strong> is hidden when the estimate is unreliable.</li>
+<li>The Overview <strong>trust strip</strong> shows confidence (low / medium / high), payload coverage (session id, user-agent, visitor token), and metric definitions.</li>
+<li><strong>Pages / visitor</strong> is hidden when the estimate is unreliable (low confidence or contradictory session vs visitor counts).</li>
 <li>Historical JSON logs are indexed in SQLite (<code>data/analytics/analytics.db</code>). Use <strong>Rebuild index</strong> in Settings → Analytics or run <code>php scripts/analytics-rebuild-index.php</code> on self-hosted installs after upgrades.</li>
 </ul>
 <p><strong>Retention:</strong> Defaults follow the preset matrix above; Advanced may expose configurable windows. Reducing the preset does not automatically erase historical data already stored — check the Analytics UI for retention and purge options when you change levels.</p>

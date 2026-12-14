@@ -2,23 +2,25 @@
 
 ## Summary
 
-**Studio** builds a site in the admin and publishes it at `/site/{slug}/`. The walkthrough lives on the Studio **Docs** tab inside the install. That tab updates when you update the plugin.
+**Studio** (visual site builder at `/site/{slug}/`) is **coming later** — it is not available in current self-host releases. Build and edit your public site with `project/` files, templates, and the client library until Studio ships in the plugin Hub.
 
 ## Beginner
 
-If you are not editing `project/` files by hand, follow [Build a site with Studio](./build-a-site.md) for the visual create → edit → connect content → publish path.
+Studio is **not** in the admin sidebar yet, and you cannot enable it under **Settings → Plugins**.
 
-**Example: open the manual in this install**
+For a site today:
 
-1. Enable **Studio** under **Settings → Plugins**.
-2. Open **Studio** in the sidebar.
-3. Click **Docs**. Follow **Getting started**, then **Files and preview** and **Publish and export**. This page does not repeat those steps.
+1. Put HTML, CSS, and assets in **`project/`** (or host static files elsewhere and point **Settings → Site delivery → Hosting URLs** at them).
+2. Use **Content** and templates to wire CMS data — see [Website integration](../04-integration/website-integration.md).
+
+When Studio releases, this doc will return to the sidebar with setup steps.
 
 ## Advanced Users
 
-Published pages are served by the Studio plugin. If `/site/` does not resolve on your host, the Docs tab explains the rewrite and `/api/studio_view.php`. Deactivating Studio stops `/site/*`. Project files stay on disk.
+Published Studio pages will be served by the Studio plugin (`/api/studio_view.php`, rewrite rules). Until then, [Production builder](./production-builder.md) and project-file workflows apply. Deactivating Studio (when available) stops `/site/*`; project files remain on disk.
 
 ## Related
 
 - [Plugins](../06-extensibility/plugins.md)
 - [Website integration](../04-integration/website-integration.md)
+- [Production builder](./production-builder.md)

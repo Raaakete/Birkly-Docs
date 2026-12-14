@@ -735,8 +735,8 @@
             "ai_topic": "playbooks-index"
         },
         {
-            "id": "known-issues-wave1",
-            "title": "Known issues — Wave 1",
+            "id": "known-issues",
+            "title": "Known issues",
             "keywords": [
                 "known issues",
                 "limitations",
@@ -744,7 +744,7 @@
                 "alpha",
                 "defer"
             ],
-            "docs_path": "00-overview/known-issues-wave1.html"
+            "docs_path": "00-overview/known-issues.html"
         },
         {
             "id": "loops-and-lists",
@@ -1239,16 +1239,6 @@
                 "static"
             ],
             "docs_path": "04-integration/ssr-and-build-time.html"
-        },
-        {
-            "id": "studio-getting-started",
-            "title": "Studio",
-            "keywords": [
-                "studio",
-                "visual builder",
-                "publish"
-            ],
-            "docs_path": "04-studio/getting-started.html"
         },
         {
             "id": "sub-collections",

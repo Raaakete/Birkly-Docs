@@ -168,7 +168,7 @@ function buildNav(manifest, currentPage) {
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
 const allPaths = [];
 manifest.sections.forEach((s) => s.items.forEach((i) => allPaths.push(i.path)));
-['DOCS_ARCHITECTURE.md', 'README.md', 'CONTENTS_INDEX.md'].forEach((p) => {
+['DOCS_ARCHITECTURE.md', 'README.md', 'CONTENTS_INDEX.md', '04-studio/getting-started.md'].forEach((p) => {
   if (!allPaths.includes(p)) allPaths.push(p);
 });
 

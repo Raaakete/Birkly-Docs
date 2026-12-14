@@ -28,7 +28,7 @@ Install Birkly on **your own server or local PHP** using the **official CMS rele
 If you cannot sign in to the admin:
 
 1. If an email connection is set up, use **Forgot password?** on the admin login page. It sends a short-lived reset link to CMS accounts only.
-2. If email is not set up (or the reset link does not help), run the CLI reset from the Birkly root (see [Security](security.md)): `BIRKLY_ADMIN_PASSWORD='your-new-password' php scripts/reset-admin-password.php`
+2. If email is not set up (or the reset link does not help), run the CLI reset from the Birkly root (see [Security](security.md)): `BIRKLY_RESET_PASSWORD='your-new-password' php scripts/reset-admin-password.php --email=you@example.com`. Without the env variable in a terminal, the script prompts for the new password.
 3. If **no** admin account exists yet, create one with `BIRKLY_ADMIN_PASSWORD='your-new-password' php scripts/create-default-user.php`. That script creates a default admin only when no admin exists; it does not overwrite an existing user.
 
 ### Plugins

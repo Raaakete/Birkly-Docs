@@ -239,7 +239,7 @@
 <p>If you cannot sign in to the admin:</p>
 <ol>
 <li>If an email connection is set up, use <strong>Forgot password?</strong> on the admin login page. It sends a short-lived reset link to CMS accounts only.</li>
-<li>If email is not set up (or the reset link does not help), run the CLI reset from the Birkly root (see <a href="security.html">Security</a>): <code>BIRKLY_ADMIN_PASSWORD='your-new-password' php scripts/reset-admin-password.php</code></li>
+<li>If email is not set up (or the reset link does not help), run the CLI reset from the Birkly root (see <a href="security.html">Security</a>): <code>BIRKLY_RESET_PASSWORD='your-new-password' php scripts/reset-admin-password.php --email=you@example.com</code>. Without the env variable in a terminal, the script prompts for the new password.</li>
 <li>If <strong>no</strong> admin account exists yet, create one with <code>BIRKLY_ADMIN_PASSWORD='your-new-password' php scripts/create-default-user.php</code>. That script creates a default admin only when no admin exists; it does not overwrite an existing user.</li>
 </ol>
 <h3>Plugins</h3>
